@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Profesional | Nama Anda</title>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. SETUP DASAR & VARIABEL --- */
+        :root {
+            --bg-color: #fbfbfd; /* Background sangat muda */
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-color: #0071e3;
+            --accent-hover: #0077ed;
+            
+            /* Variabel Glassmorphism yang lebih kuat */
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            --glass-blur: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased; /* Membuat font lebih tajam di Mac */
+        }
+
+        /* --- 2. BACKGROUND ANIMASI (LIQUID BLOBS) --- */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 15s infinite ease-in-out alternate;
+            border-radius: 50%;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: #e0c3fc; /* Ungu lembut */
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: #8ec5fc; /* Biru lembut */
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 400px;
+            height: 400px;
+            background: #ffdde1; /* Pink lembut */
+            opacity: 0.4;
+            animation: float 12s infinite ease-in-out alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.1); }
+        }
+
+        /* --- 3. GLASSMORPHISM UTILITY (LIQUID GLASS) --- */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- 4. NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1000px;
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-radius: 50px; /* Pill shape */
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 113, 227, 0.4);
+        }
+
+        /* --- FOTO PROFIL --- */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 40px; /* Sudut lebih kotak tapi tetap halus */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.8);
+            z-index: 2;
+            transition: transform 0.5s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Lingkaran dekoratif di belakang foto */
+        .profile-glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            border-radius: 50%;
+            z-index: 1;
+            filter: blur(40px);
+            opacity: 0.6;
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 0.6; }
+        }
+
+        /* --- 6. SECTIONS UMUM --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- 7. SKILLS (PILL STYLE) --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-pill {
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-pill:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- 8. PROJECTS GRID --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            z-index: 1;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            z-index: 1;
+        }
+
+        .project-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1;
+            transition: gap 0.3s;
+        }
+
+        .project-link:hover {
+            gap: 12px;
+        }
+
+        /* --- 9. CONTACT --- */
+        .contact-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .social-links {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: var(--accent-color);
+            transform: scale(1.15);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- 10. ANIMASI SCROLL (FADE IN) --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                margin: 0 auto 30px;
+            }
+
+            .profile-img {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .profile-glow {
+                width: 320px;
+                height: 320px;
+            }
+
+            .nav-links {
+                display: none; /* Sederhana: sembunyikan menu di mobile */
+            }
+            
+            nav {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .profile-img { width: 250px; height: 250px; }
+            .profile-glow { width: 270px; height: 270px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass">
+        <a href="#" class="logo">Rahman Hendika</a>
+        <div class="nav-links">
+            <a href="#about">Tentang</a>
+            <a href="#skills">Keahlian</a>
+            <a href="#projects">Proyek</a>
+            <a href="#contact">Kontak</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-container">
+            <!-- Text Side -->
+            <div class="hero-text hidden">
+                <h1>Halo, Saya Rahman Hendika</h1>
+                <p>Seorang Mahasiswa Teknik Elektro dengan spesialisasi di Sistem Tenaga Listrik. Saya bersemangat dalam merancang, menganalisis, dan mengoptimalkan solusi kelistrikan yang aman, efisien, dan siap mendukung transisi energi berkelanjutan.</p>
+                <a href="#projects" class="btn">Lihat Portofolio <i class="fas fa-arrow-down"></i></a>
+                </div> <div class="hero-image-wrapper hidden">
+                <div class="profile-glow"></div>
+                <img src="me.jpeg" alt="Foto Profil Anda" class="profile-img">
+            </div>
+        </div>
+    </header>
+
+    <section id="skills" class="hidden">
+        <h2 class="section-title">Keahlian Utama</h2>
+        <div class="skills-container">
+            <div class="skill-pill glass">Motor Control & PLC</div>
+            <div class="skill-pill glass">Autocad Electrical</div>
+            <div class="skill-pill glass">Power System Analisis</div>
+            <div class="skill-pill glass">Electrical Distribution</div>
+            <div class="skill-pill glass">Wiring Design</div>
+            <div class="skill-pill glass">IoT Programming</div>
+            <div class="skill-pill glass">Prototyping</div>
+            <div class="skill-pill glass">ETAB/MATLAB</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title hidden">Karya Pilihan</h2>
+        <div class="project-grid">
+            
+            <div class="project-card glass hidden">
+                <h3>Analisis Aliran Daya & Hubung Singkat</h3>
+                <p>Melakukan pemodelan dan simulasi jaringan distribusi 20kV menggunakan perangkat lunak ETAP untuk mengoptimalkan stabilitas tegangan dan koordinasi proteksi pada gardu induk.</p>
+                <a href="#" class="project-link">Lihat Studi Kasus <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="project-card glass hidden">
+                <h3>Fokus pada Inovasi/Energi Terbarukan</h3>
+                <p>Desain sistem PLTS atap kapasitas 5 kWp untuk sektor residensial, mencakup perhitungan Return on Investment (ROI), pemilihan inverter, dan skema sinkronisasi ke jaringan PLN.</p>
+                <a href="#" class="project-link">Kunjungi Website <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="project-card glass hidden">
+                <h3>Fokus pada Kendali/Hardware</h3>
+                <p>Implementasi logika kontrol untuk pengasutan motor induksi 3-fasa menggunakan PLC Schneider/Siemens dengan integrasi sistem SCADA untuk pemantauan parameter arus dan suhu secara real-time.</p>
+                <a href="#" class="project-link">Lihat Detail <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="hidden">
+        <div class="contact-container glass">
+            <h2 class="section-title" style="margin-bottom: 20px;">Mari Berkolaborasi</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 30px;">
+                Saya selalu terbuka untuk mendiskusikan proyek Sistem Tenaga Listrik, peluang kerja sama, atau jika Anda hanya ingin sekadar menyapa.
+            </p>
+            <a href="mailto:emailanda@example.com" class="btn">Kirim Pesan</a>
+            
+            <div class="social-links">
+                <a href="#" class="social-icon glass"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon glass"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon glass"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-icon glass"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px 20px; color: var(--text-secondary); font-size: 0.9rem;">
+        <p>&copy; 2026 Raka. Dibuat dengan kreativitas dan secangkir kopi.</p>
+    </footer>
+
+    <script>
+        // Menggunakan Intersection Observer API untuk mendeteksi kapan elemen masuk ke dalam viewport layar
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15 // Animasi berjalan saat 15% bagian elemen sudah terlihat
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target); // Hanya menganimasikan satu kali saat muncul
+                }
+            });
+        }, observerOptions);
+
+        // Cari semua elemen yang memiliki class 'hidden' lalu pantau (observe)
+        document.querySelectorAll('.hidden').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
